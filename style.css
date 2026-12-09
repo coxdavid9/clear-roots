@@ -126,6 +126,19 @@ footer{background:var(--navy);color:#CBD5E1;padding:54px 0 0;margin-top:0;}
 .process-cards{text-align:center;}
 
 @media (prefers-reduced-motion: no-preference){
-  .scroll-reveal{transition:opacity 450ms ease-out,transform 450ms ease-out;}
-  .scroll-reveal.is-pending:not(:focus-within){opacity:0;transform:translateY(10px);}
+  .scroll-reveal{transition:opacity 550ms ease-out,translate 550ms ease-out;}
+  .scroll-reveal.is-pending:not(:focus-within){opacity:0;translate:0 16px;}
+}
+
+/* Lift bordered cards on pointer hover or keyboard focus. */
+.card:focus-within{border-color:#BFDBFE;box-shadow:0 10px 20px rgb(15 23 42 / 10%);}
+@media (hover:hover){
+  .card:hover{border-color:#BFDBFE;box-shadow:0 10px 20px rgb(15 23 42 / 10%);}
+}
+@media (prefers-reduced-motion:no-preference){
+  .card{transition:opacity 550ms ease-out,translate 550ms ease-out,transform 300ms ease,border-color 300ms ease,box-shadow 300ms ease;}
+  .card:focus-within{transform:translateY(-4px);}
+  @media (hover:hover){
+    .card:hover{transform:translateY(-4px);}
+  }
 }

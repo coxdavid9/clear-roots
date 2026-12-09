@@ -22,7 +22,7 @@ for (const motionAllowed of [true, false]) {
     }
   }
 
-  const sections = [20, 900].map((top) => {
+  const sections = [20, 660, 900].map((top) => {
     const classes = new Set();
     return {
       classes,
@@ -44,9 +44,10 @@ for (const motionAllowed of [true, false]) {
     document: { querySelectorAll: () => sections },
   });
 
-  const [visible, belowFold] = sections;
+  const [visible, nearFold, belowFold] = sections;
   assert.equal(visible.classes.size, 0);
-  assert.equal(observed.size, Number(motionAllowed));
+  assert.equal(observed.size, motionAllowed ? 2 : 0);
+  assert.equal(nearFold.classes.has('is-pending'), motionAllowed);
   assert.equal(belowFold.classes.has('is-pending'), motionAllowed);
 
   if (motionAllowed) {
@@ -54,6 +55,8 @@ for (const motionAllowed of [true, false]) {
     assert(belowFold.classes.has('is-pending'));
     onIntersection([{ target: belowFold, isIntersecting: true }]);
     assert(!belowFold.classes.has('is-pending'));
+    onIntersection([{ target: nearFold, isIntersecting: true }]);
+    assert(!nearFold.classes.has('is-pending'));
     assert.equal(observed.size, 0);
   }
 }
