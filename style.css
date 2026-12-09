@@ -107,6 +107,13 @@ footer{background:var(--navy);color:#CBD5E1;padding:54px 0 0;margin-top:0;}
 .fcol .fbtn:hover{background:var(--blue-dark);}
 .footer-bar{border-top:1px solid #1E293B;padding:18px 0 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#94A3B8;}
 @media (max-width:760px){
+  .wrap{padding-left:20px;padding-right:20px;}
+  .header-in{display:block;padding:10px 0 12px;}
+  .brand{display:inline-block;}
+  .brand img{height:48px;}
+  nav{width:100%;margin-top:8px;gap:8px;justify-content:space-between;flex-wrap:nowrap;}
+  nav a{font-size:14px;}
+  nav .btn{display:none;}
   .cards,.cards.two,.why{grid-template-columns:1fr;}
   .touch-grid,.frow{grid-template-columns:1fr;}
   .footer-grid{grid-template-columns:1fr 1fr;}
