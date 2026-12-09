@@ -17,6 +17,8 @@ header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0
 nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
 nav a{color:var(--ink);font-weight:600;font-size:15px;}
 nav a.active{color:var(--blue);}
+.nav-toggle{display:none;border:0;background:transparent;padding:8px;cursor:pointer;}
+.nav-toggle span{display:block;width:24px;height:2px;margin:5px 0;border-radius:2px;background:var(--navy);transition:transform .2s ease,opacity .2s ease;}
 .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid transparent;}
 .btn-primary{background:var(--blue);color:#fff;}
 .btn-primary:hover{background:var(--blue-dark);}
@@ -108,12 +110,17 @@ footer{background:var(--navy);color:#CBD5E1;padding:54px 0 0;margin-top:0;}
 .footer-bar{border-top:1px solid #1E293B;padding:18px 0 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#94A3B8;}
 @media (max-width:760px){
   .wrap{padding-left:20px;padding-right:20px;}
-  .header-in{display:block;padding:10px 0 12px;}
+  .header-in{position:relative;display:flex;padding:8px 0;gap:10px;flex-wrap:nowrap;}
   .brand{display:inline-block;}
-  .brand img{height:48px;}
-  nav{width:100%;margin-top:8px;gap:8px;justify-content:space-between;flex-wrap:nowrap;}
-  nav a{font-size:14px;}
+  .brand img{height:46px;}
+  .nav-toggle{display:block;margin-left:auto;}
+  body.nav-ready nav{display:none;position:absolute;top:100%;left:-20px;width:calc(100% + 40px);margin:0;padding:10px 20px 18px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 12px 20px rgb(15 23 42 / 10%);}
+  body.nav-ready.nav-open nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;}
+  body.nav-ready nav a{padding:10px 8px;font-size:15px;}
   nav .btn{display:none;}
+  body.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  body.nav-open .nav-toggle span:nth-child(2){opacity:0;}
+  body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
   .cards,.cards.two,.why{grid-template-columns:1fr;}
   .touch-grid,.frow{grid-template-columns:1fr;}
   .footer-grid{grid-template-columns:1fr 1fr;}
