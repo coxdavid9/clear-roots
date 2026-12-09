@@ -55,6 +55,9 @@ h2{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-0.01em;margi
 .svc-item:last-child{border-bottom:none;}
 .svc-item h3{font-size:19px;color:var(--navy);margin-bottom:6px;}
 .svc-item p{font-size:15.5px;color:var(--muted);max-width:720px;}
+.svc-group{font-size:23px;color:var(--navy);margin:38px 0 2px;}
+.svc-group:first-child{margin-top:0;}
+.svc-intro{font-size:15.5px;color:var(--muted);max-width:720px;}
 .why{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 44px;}
 .why-item h3{font-size:16.5px;color:var(--navy);margin-bottom:5px;}
 .why-item p{font-size:15px;color:var(--muted);}
@@ -117,4 +120,12 @@ footer{background:var(--navy);color:#CBD5E1;padding:54px 0 0;margin-top:0;}
   section{padding:42px 0;}
   .contact-box{padding:30px 22px;}
   nav{gap:14px;}
+}
+
+/* Center the process steps and keep longer service copy easy to scan. */
+.process-cards{text-align:center;}
+
+@media (prefers-reduced-motion: no-preference){
+  .scroll-reveal{transition:opacity 450ms ease-out,transform 450ms ease-out;}
+  .scroll-reveal.is-pending:not(:focus-within){opacity:0;transform:translateY(10px);}
 }

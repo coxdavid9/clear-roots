@@ -1,0 +1,33 @@
+name: Clear Roots Site Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  site-checks:
+    name: Static site checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Check page structure, local links, and assets
+        run: python3 scripts/check-site.py
+
+      - name: Check JavaScript syntax
+        run: node --check scroll-reveal.js
+
+      - name: Check scroll reveal and reduced motion
+        run: node scripts/check-scroll-reveal.cjs
