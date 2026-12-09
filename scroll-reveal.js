@@ -1,5 +1,6 @@
 if ('IntersectionObserver' in window &&
     window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const revealInset = 160;
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (entry.isIntersecting) {
@@ -7,10 +8,11 @@ if ('IntersectionObserver' in window &&
         observer.unobserve(entry.target);
       }
     }
-  }, { rootMargin: '0px 0px -24px 0px' });
+  }, { rootMargin: `0px 0px -${revealInset}px 0px` });
 
-  for (const section of document.querySelectorAll('section > .wrap')) {
-    if (section.getBoundingClientRect().top >= window.innerHeight) {
+  const targets = 'section > .wrap:not(:has(.cards)), .cards > .card';
+  for (const section of document.querySelectorAll(targets)) {
+    if (section.getBoundingClientRect().top >= window.innerHeight - revealInset) {
       section.classList.add('scroll-reveal', 'is-pending');
       observer.observe(section);
     }
