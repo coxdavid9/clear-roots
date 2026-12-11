@@ -59,7 +59,7 @@
         <div id="sent" class="sent-banner" hidden>Thanks, your message is on its way. I'll get back to you within one business day.</div>
         <h2>Send a Message</h2>
         <p class="sub">Fill out the form below and I'll get back to you within one business day.</p>
-        <form action="https://formsubmit.co/David.cox@theclearcfo.com" method="POST">
+        <form id="contact-form" action="https://formsubmit.co/62b12e955b0f8e6e04d35a3aeac2a00b" method="POST">
           <input type="hidden" name="_subject" value="New inquiry from the Clear Roots Bookkeeping website">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -100,7 +100,8 @@
             <label for="message">Message *</label>
             <textarea id="message" name="message" placeholder="Tell me a bit about your business and what you're looking for..." required></textarea>
           </div>
-          <button class="btn btn-primary" type="submit">Send Message</button>
+          <button class="btn btn-primary" type="submit" id="send-btn">Send Message</button>
+          <p id="form-error" class="sub" hidden>That didn't go through. Please email <a href="mailto:David.cox@theclearcfo.com">David.cox@theclearcfo.com</a> or call/text (740) 708-5608 and I'll take care of you.</p>
         </form>
       </div>
     </div>
@@ -160,6 +161,30 @@
 
 <script>
 if (new URLSearchParams(location.search).get('sent')) { document.getElementById('sent').hidden = false; }
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target, btn = document.getElementById('send-btn'), err = document.getElementById('form-error');
+  btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
+  var data = {};
+  new FormData(form).forEach(function (v, k) { if (k !== '_next') data[k] = v; });
+  form.hidden = true;
+  var banner = document.getElementById('sent');
+  banner.hidden = false;
+  banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  fetch('https://formsubmit.co/ajax/62b12e955b0f8e6e04d35a3aeac2a00b', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data),
+    keepalive: true
+  }).then(function (r) {
+    if (!r.ok) throw new Error('send failed');
+  }).catch(function () {
+    banner.hidden = true;
+    form.hidden = false;
+    btn.disabled = false; btn.textContent = 'Send Message';
+    err.hidden = false;
+  });
+});
 </script>
 
 </body>
