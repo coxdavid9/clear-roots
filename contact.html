@@ -56,32 +56,30 @@
         </div>
       </div>
       <div class="form-card">
-        <div id="sent" class="sent-banner" hidden>Thanks, your message is on its way. I'll get back to you within one business day.</div>
+        <div id="sent" class="sent-banner" hidden>Thanks, we received your message. I'll get back to you within one business day.</div>
         <h2>Send a Message</h2>
         <p class="sub">Fill out the form below and I'll get back to you within one business day.</p>
-        <form id="contact-form" action="https://formsubmit.co/62b12e955b0f8e6e04d35a3aeac2a00b" method="POST">
-          <input type="hidden" name="_subject" value="New inquiry from the Clear Roots Bookkeeping website">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://www.clearrootsbookkeeping.com/contact.html?sent=1">
+        <noscript><p>Please email <a href="mailto:David.cox@theclearcfo.com">David.cox@theclearcfo.com</a> to send an inquiry.</p></noscript>
+        <form id="contact-form" method="POST">
+          <div hidden><label>Leave blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="frow">
             <div class="field">
               <label for="name">Full Name *</label>
-              <input id="name" type="text" name="name" placeholder="Jane Smith" required>
+              <input id="name" type="text" name="name" placeholder="Jane Smith" required maxlength="120">
             </div>
             <div class="field">
               <label for="business">Business Name</label>
-              <input id="business" type="text" name="business" placeholder="Your Business, LLC">
+              <input id="business" type="text" name="business" placeholder="Your Business, LLC" maxlength="180">
             </div>
           </div>
           <div class="frow">
             <div class="field">
               <label for="email">Email Address *</label>
-              <input id="email" type="email" name="email" placeholder="jane@yourbusiness.com" required>
+              <input id="email" type="email" name="email" placeholder="jane@yourbusiness.com" required maxlength="254">
             </div>
             <div class="field">
               <label for="phone">Phone Number</label>
-              <input id="phone" type="tel" name="phone" placeholder="(555) 000-0000">
+              <input id="phone" type="tel" name="phone" placeholder="(555) 000-0000" maxlength="60">
             </div>
           </div>
           <div class="field">
@@ -98,7 +96,7 @@
           </div>
           <div class="field">
             <label for="message">Message *</label>
-            <textarea id="message" name="message" placeholder="Tell me a bit about your business and what you're looking for..." required></textarea>
+            <textarea id="message" name="message" placeholder="Tell me a bit about your business and what you're looking for..." required maxlength="5000"></textarea>
           </div>
           <button class="btn btn-primary" type="submit" id="send-btn">Send Message</button>
           <p id="form-error" class="sub" hidden>That didn't go through. Please email <a href="mailto:David.cox@theclearcfo.com">David.cox@theclearcfo.com</a> or call/text (740) 708-5608 and I'll take care of you.</p>
@@ -160,30 +158,40 @@
 </footer>
 
 <script>
-if (new URLSearchParams(location.search).get('sent')) { document.getElementById('sent').hidden = false; }
-document.getElementById('contact-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var form = e.target, btn = document.getElementById('send-btn'), err = document.getElementById('form-error');
-  btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
-  var data = {};
-  new FormData(form).forEach(function (v, k) { if (k !== '_next') data[k] = v; });
-  form.hidden = true;
-  var banner = document.getElementById('sent');
-  banner.hidden = false;
-  banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  fetch('https://formsubmit.co/ajax/62b12e955b0f8e6e04d35a3aeac2a00b', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify(data),
-    keepalive: true
-  }).then(function (r) {
-    if (!r.ok) throw new Error('send failed');
-  }).catch(function () {
-    banner.hidden = true;
-    form.hidden = false;
-    btn.disabled = false; btn.textContent = 'Send Message';
-    err.hidden = false;
-  });
+const contactForm = document.getElementById('contact-form');
+let pendingInquiry;
+contactForm.addEventListener('submit', async function (event) {
+  event.preventDefault();
+  const button = document.getElementById('send-btn');
+  const error = document.getElementById('form-error');
+  const confirmation = document.getElementById('sent');
+  if (button.disabled) return;
+  button.disabled = true;
+  button.textContent = 'Sending…';
+  error.hidden = true;
+
+  try {
+    const fields = Object.fromEntries(new FormData(contactForm));
+    const fingerprint = JSON.stringify(fields);
+    if (pendingInquiry?.fingerprint !== fingerprint) {
+      pendingInquiry = { fingerprint, id: crypto.randomUUID() };
+    }
+    const result = await fetch('https://theclearcfo.com/api/clear-roots-contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...fields, id: pendingInquiry.id }),
+    });
+    const receipt = await result.json();
+    if (!result.ok || receipt.ok !== true) throw new Error('Inquiry not accepted');
+    contactForm.hidden = true;
+    confirmation.hidden = false;
+    confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch {
+    error.hidden = false;
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Send Message';
+  }
 });
 </script>
 
